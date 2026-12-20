@@ -14,6 +14,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 Added Sonarqube scanner
 
+The handshake metadata names the ROS 2 distribution the endpoint runs on (`ros_distro`, from the `ROS_DISTRO` environment variable), so that Unity can send the message layout that distribution expects.
+
 ### Changed
 
 ### Deprecated

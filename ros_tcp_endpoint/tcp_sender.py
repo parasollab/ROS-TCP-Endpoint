@@ -17,6 +17,7 @@ import socket
 import time
 import threading
 import json
+import os
 from types import SimpleNamespace
 
 from rclpy.node import Node
@@ -300,3 +301,7 @@ class SysCommand_Handshake_Metadata:
     def __init__(self):
         self.protocol = "ROS2"
         self.capabilities = ["ros2_actions_v1"]
+        # The ROS 2 distribution this endpoint runs on ("jazzy", "lyrical", ...). Message
+        # layouts differ between distributions, and the endpoint decodes what Unity sends
+        # with the definitions installed here, so Unity has to know which ones those are.
+        self.ros_distro = os.environ.get("ROS_DISTRO", "")
